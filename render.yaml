@@ -1,0 +1,12 @@
+# Render blueprint: New + > Blueprint, pick this repo (or create a Web Service with the same settings).
+services:
+  - type: web
+    name: zillow-housing-dashboard
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    # one worker keeps memory well inside the free plan's 512 MB; a long timeout covers the first map load
+    startCommand: gunicorn app:server --workers 1 --threads 4 --timeout 120
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.12.8
